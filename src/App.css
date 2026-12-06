@@ -63,17 +63,28 @@ main {
   background: #00c9ef;
 }
 
+
 .navbar {
-  width: min(1250px, 90%);
+  width: 100%;
+  max-width: 100%;
   height: 95px;
-  margin: auto;
+  padding: 0 5%;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid rgba(255,255,255,0.07);
-  position: relative;
-  z-index: 5;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+background: rgba(10, 10, 20, 0.92);
+backdrop-filter: blur(15px);
+-webkit-backdrop-filter: blur(15px);
+
 }
+
 
 .logo {
   font-family: 'Space Grotesk', sans-serif;
@@ -93,7 +104,7 @@ main {
 
 .nav-links a {
   color: #a5a5b1;
-  font-size: 13px;
+  font-size: 16px;
   transition: color 0.3s;
 }
 
@@ -1495,7 +1506,7 @@ main {
 
 /* Keep website content above background */
 
-.navbar,
+
 .section-container {
   position: relative;
   z-index: 1;
@@ -1778,7 +1789,7 @@ main {
   perspective: 1000px;
 }
 
-.navbar,
+
 .section-container {
   position: relative;
   z-index: 1;
@@ -2086,87 +2097,3 @@ main {
 }
 
 
-/* CARTOON CHARACTERS */
-
-.cartoon-character {
-  position: fixed;
-  width: 150px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.cartoon-character img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.25));
-}
-
-.minion-character {
-  top: 35%;
-  left: 8%;
-  animation: minionFloat 5s ease-in-out infinite;
-}
-
-.tom-jerry-character {
-  top: 58%;
-  right: 8%;
-  width: 190px;
-  animation: tomJerryFloat 6s ease-in-out infinite;
-}
-
-.spongebob-character {
-  bottom: 10%;
-  left: 42%;
-  width: 135px;
-  animation: spongebobFloat 7s ease-in-out infinite;
-}
-
-@keyframes minionFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-35px) rotate(5deg);
-  }
-}
-
-@keyframes tomJerryFloat {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-25px) translateX(-20px);
-  }
-}
-
-@keyframes spongebobFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(3deg);
-  }
-  50% {
-    transform: translateY(-30px) rotate(-3deg);
-  }
-}
-
-@media (max-width: 650px) {
-  .cartoon-character {
-    width: 90px;
-  }
-
-  .tom-jerry-character {
-    width: 120px;
-  }
-  
-  .spongebob-character {
-    width: 85px;
-  }
-}
-
-.minion-character {
-  top: 35%;
-  left: 8%;
-  animation: minionFloat 5s ease-in-out infinite;
-  transition: left 0.4s ease-out, top 0.4s ease-out;
-}
